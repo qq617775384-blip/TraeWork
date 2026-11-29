@@ -1,0 +1,91 @@
+{
+  "_comment": "闲鱼网页会改版，选择器需要校准。运行 npm run doctor 查看每个选择器命中的元素数量，把命中数不为 0 的保留即可。",
+  "im": {
+    "url": "https://www.goofish.com/im",
+    "loginIndicator": ["text=消息", "text=我发布的"],
+    "conversationItem": [
+      "[class*='conversation-item']",
+      "[class*='conversationItem']",
+      "[class*='chat-item']",
+      "[class*='session-item']",
+      "[class*='sessionItem']"
+    ],
+    "unreadBadge": [
+      "[class*='unread']",
+      "[class*='badge']",
+      "[class*='dot']"
+    ],
+    "conversationTitle": [
+      "[class*='title']",
+      "[class*='nick']",
+      "[class*='name']"
+    ],
+    "messageItem": [
+      "[class*='message-item']",
+      "[class*='messageItem']",
+      "[class*='bubble']"
+    ],
+    "messageList": [
+      "[class*='message-list']",
+      "[class*='messageList']",
+      "[class*='chat-content']",
+      "[class*='msg-list']"
+    ],
+    "input": [
+      "textarea",
+      "[contenteditable='true']",
+      "[class*='chat-input'] textarea",
+      "[class*='input'] textarea"
+    ],
+    "sendButton": [
+      "button:has-text('发送')",
+      "[class*='send-btn']",
+      "[class*='sendBtn']"
+    ],
+    "inboundClassHints": ["left", "receive", "other", "friend", "msg-left", "incoming"],
+    "outboundClassHints": ["right", "self", "mine", "send", "msg-right", "outgoing"]
+  },
+  "orders": {
+    "url": "https://www.goofish.com/personal",
+    "orderItem": [
+      "[class*='order-item']",
+      "[class*='orderItem']",
+      "[class*='order-card']",
+      "[class*='orderCard']"
+    ],
+    "orderIdPattern": "(?:订单号|orderId)[:：]?\\s*(\\d{10,})"
+  },
+  "publish": {
+    "url": "https://www.goofish.com/publish",
+    "titleInput": [
+      "input[placeholder*='标题']",
+      "[class*='title'] input",
+      "[class*='titleInput'] input"
+    ],
+    "descInput": [
+      "textarea[placeholder*='描述']",
+      "textarea",
+      "[contenteditable='true']"
+    ],
+    "priceInput": [
+      "input[placeholder*='价格']",
+      "input[placeholder*='价']",
+      "[class*='price'] input"
+    ],
+    "imageInput": ["input[type='file']"],
+    "submitButton": [
+      "button:has-text('发布')",
+      "[class*='publish'] button"
+    ],
+    "myItemsUrl": "https://www.goofish.com/personal",
+    "myItemCard": [
+      "[class*='item-card']",
+      "[class*='itemCard']",
+      "[class*='feed-item']"
+    ],
+    "delistButton": [
+      "button:has-text('下架')",
+      "text=下架"
+    ]
+  }
+}

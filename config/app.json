@@ -1,0 +1,24 @@
+{
+  "dryRun": true,
+  "browser": {
+    "slowMo": 0
+  },
+  "intervals": {
+    "im": 60,
+    "orders": 120
+  },
+  "limits": {
+    "maxRepliesPerMinute": 6,
+    "maxActionsPerHour": 60
+  },
+  "delay": {
+    "minMs": 1500,
+    "maxMs": 4500,
+    "typeMinMs": 40,
+    "typeMaxMs": 120
+  },
+  "reply": {
+    "maxChars": 60,
+    "requireHumanForEscalation": true
+  }
+}

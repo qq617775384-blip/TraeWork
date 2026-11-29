@@ -1,0 +1,20 @@
+{
+  "name": "xianyu-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "闲鱼本地自动化助手：AI 客服 + 订单提醒 + 发布/下架（浏览器驱动）",
+  "type": "module",
+  "scripts": {
+    "login": "node src/index.js login",
+    "doctor": "node src/doctor.js",
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "dry": "node src/index.js --dry-run"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

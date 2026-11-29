@@ -1,0 +1,33 @@
+[
+  {
+    "id": "iphone13mini",
+    "title": "iPhone 13 mini 128G 蓝色 国行",
+    "keywords": ["iphone13", "13mini", "13 mini", "苹果13", "13迷你"],
+    "price": 2199,
+    "floorPrice": 2050,
+    "stock": 1,
+    "condition": "9 成新，电池健康 88%，无拆无修，可走验机",
+    "shipping": "顺丰包邮，48 小时内发出",
+    "faqs": [
+      { "q": "电池", "a": "电池健康 88%，日常一天没问题" },
+      { "q": "维修", "a": "无拆无修，支持验机" },
+      { "q": "配件", "a": "原装充电线，没有盒子" }
+    ],
+    "images": []
+  },
+  {
+    "id": "airpods-pro2",
+    "title": "AirPods Pro 2 国行 带充电盒",
+    "keywords": ["airpods", "pro2", "耳机", "苹果耳机"],
+    "price": 899,
+    "floorPrice": 820,
+    "stock": 3,
+    "condition": "95 新，功能正常，轻微使用痕迹",
+    "shipping": "中通包邮，当天发出",
+    "faqs": [
+      { "q": "降噪", "a": "降噪正常，左右耳都测过" },
+      { "q": "保修", "a": "已过保，支持当面验货" }
+    ],
+    "images": []
+  }
+]

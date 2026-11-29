@@ -1,0 +1,14 @@
+{
+  "greeting": "在的，商品还在，可以直接拍～",
+  "fallback": "亲，这个我确认一下，马上回你哈",
+  "escalateKeywords": ["退款", "退货", "投诉", "假货", "举报", "诈骗", "报警", "差评", "平台介入"],
+  "shipping": {
+    "freeThreshold": 0,
+    "note": "默认 48 小时内发出，偏远地区另议"
+  },
+  "negotiation": {
+    "maxDiscountPercent": 8,
+    "maxDiscountAmount": 20
+  },
+  "extraPrompt": "你是个人卖家，不是平台官方客服。不要提“系统”“机器人”“自动回复”。买家问及发票、保修、正品保证时，只描述实际情况，不额外承诺。"
+}
