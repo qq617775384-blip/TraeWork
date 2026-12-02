@@ -190,49 +190,50 @@ main { position: relative; z-index: 10; }
 .dancer-svg svg { width: 100%; height: 100%; display: block; }
 .dancer-svg path { fill: currentColor; }
 
-.dancer-1 {
-  left: 3%; color: var(--cyan);
-  animation: danceBounce1 1.2s ease-in-out infinite;
-  animation-delay: 0s;
-}
-.dancer-2 {
-  left: 18%; color: var(--magenta);
-  animation: danceBounce2 1.1s ease-in-out infinite;
-  animation-delay: 0.15s;
-}
-.dancer-3 {
-  right: 18%; color: var(--yellow);
-  animation: danceBounce3 1.3s ease-in-out infinite;
-  animation-delay: 0.3s;
-}
-.dancer-4 {
-  right: 3%; color: var(--green);
-  animation: danceBounce4 1.0s ease-in-out infinite;
-  animation-delay: 0.45s;
-}
+.dancer-1 { left: 1%; color: var(--cyan);  animation: danceBounce1 1.2s ease-in-out infinite; animation-delay: 0s; }
+.dancer-2 { left: 13%; color: var(--magenta); animation: danceBounce2 1.1s ease-in-out infinite; animation-delay: 0.15s; }
+.dancer-3 { left: 27%; color: var(--yellow); animation: danceBounce3 1.3s ease-in-out infinite; animation-delay: 0.3s; }
+.dancer-4 { right: 27%; color: var(--green);  animation: danceBounce4 1.0s ease-in-out infinite; animation-delay: 0.45s; }
+.dancer-5 { right: 13%; color: #b400ff; animation: danceBounce5 1.4s ease-in-out infinite; animation-delay: 0.6s; }
+.dancer-6 { right: 1%; color: #ff6600; animation: danceBounce6 0.9s linear infinite; animation-delay: 0.75s; }
 
-/* Individual dance animations */
+/* Individual dance animations — each unique choreography */
 @keyframes danceBounce1 {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  25% { transform: translateY(-18px) rotate(3deg); }
-  50% { transform: translateY(-5px) rotate(-1deg); }
-  75% { transform: translateY(-22px) rotate(4deg); }
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-14px) rotate(4deg); }
+  50% { transform: translateY(-4px) rotate(-1deg); }
+  75% { transform: translateY(-18px) rotate(5deg); }
 }
 @keyframes danceBounce2 {
   0%, 100% { transform: translateY(0) rotate(2deg) scaleX(-1); }
-  33% { transform: translateY(-20px) rotate(-4deg) scaleX(-1); }
-  66% { transform: translateY(-8px) rotate(3deg) scaleX(-1); }
+  33% { transform: translateY(-16px) rotate(-4deg) scaleX(-1); }
+  66% { transform: translateY(-6px) rotate(3deg) scaleX(-1); }
 }
 @keyframes danceBounce3 {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  30% { transform: translateY(-25px) rotate(5deg); }
-  60% { transform: translateY(-10px) rotate(-2deg); }
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  25% { transform: translateY(-24px) rotate(4deg); }
+  50% { transform: translateY(-3px) rotate(-1deg); }
+  75% { transform: translateY(-20px) rotate(5deg); }
 }
 @keyframes danceBounce4 {
-  0%, 100% { transform: translateY(0) rotate(3deg) scaleX(-1); }
-  25% { transform: translateY(-22px) rotate(-5deg) scaleX(-1); }
-  50% { transform: translateY(-4px) rotate(2deg) scaleX(-1); }
-  75% { transform: translateY(-26px) rotate(-3deg) scaleX(-1); }
+  0%, 100% { transform: translateY(0) rotate(2deg) scaleX(-1); }
+  25% { transform: translateY(-18px) rotate(-4deg) scaleX(-1); }
+  50% { transform: translateY(-3px) rotate(2deg) scaleX(-1); }
+  75% { transform: translateY(-20px) rotate(-2deg) scaleX(-1); }
+}
+@keyframes danceBounce5 {
+  0%, 100% { transform: translateY(0) scaleX(-1); }
+  20% { transform: translateY(-2px) rotate(-2deg) scaleX(-1); }
+  40% { transform: translateY(-10px) rotate(3deg) scaleX(-1); }
+  60% { transform: translateY(-5px) rotate(-1deg) scaleX(-1); }
+  80% { transform: translateY(-14px) rotate(4deg) scaleX(-1); }
+}
+@keyframes danceBounce6 {
+  0%   { transform: translateY(0) rotateY(0deg); }
+  25%  { transform: translateY(-12px) rotateY(90deg) translateY(-4px); }
+  50%  { transform: translateY(-2px) rotateY(180deg); }
+  75%  { transform: translateY(-12px) rotateY(270deg) translateY(-4px); }
+  100% { transform: translateY(0) rotateY(360deg); }
 }
 
 /* ---------- DJ Booth Overlay ---------- */
@@ -712,56 +713,116 @@ footer {
 
   <!-- Dancer Silhouettes -->
   <div class="hero-dancers">
-    <!-- Dancer 1: cyan, arm up -->
+    <!-- Dancer 1: cyan, arm up (WAVE style) -->
     <div class="dancer-svg dancer-1">
-      <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 15 a12 12 0 1 1 0 24 a12 12 0 0 1 0 -24 Z
-                 M50 40 L48 90
-                 M48 55 L18 35 M48 60 L12 55 M48 65 L20 75
-                 M48 90 L40 160
-                 M48 90 L56 160
-                 M40 160 L32 210 M40 160 L44 210
-                 M56 160 L52 210 M56 160 L64 210
-                 M48 55 L78 30 M48 60 L88 50 M48 65 L76 72"/>
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <circle cx="50" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+        <!-- Hair ribbons flowing down -->
+        <path d="M42 28 Q38 70 42 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M50 28 Q48 80 52 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M58 28 Q62 75 58 125" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Body -->
+        <path d="M50 31 L48 95" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- Heart on chest -->
+        <path d="M48 56 Q45 53 42 56 Q45 62 50 66 Q55 62 58 56 Q55 53 52 56 Z" fill="currentColor" opacity="0.6"/>
+        <!-- Arms (wide wave) -->
+        <path d="M48 45 L14 30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 48 L6 55" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48 52 L18 78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 45 L82 25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 48 L94 55" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48 52 L80 78" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <!-- Legs -->
+        <path d="M48 95 L40 170 L36 230" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M48 95 L56 170 L60 230" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
-    <!-- Dancer 2: magenta, hip sway -->
+    <!-- Dancer 2: magenta, hip sway (HIP style) -->
     <div class="dancer-svg dancer-2">
-      <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 15 a12 12 0 1 1 0 24 a12 12 0 0 1 0 -24 Z
-                 M50 40 L52 95
-                 M52 55 L20 50 M52 60 L10 70 M52 65 L22 90
-                 M52 95 L38 155
-                 M52 95 L66 155
-                 M38 155 L30 210 M38 155 L42 210
-                 M66 155 L58 210 M66 155 L70 210
-                 M52 55 L84 35 M52 60 L90 60 M52 65 L82 85"/>
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <path d="M43 28 Q34 65 40 130" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <path d="M57 28 Q66 65 60 130" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <path d="M50 31 L50 100" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M49 58 Q46 55 43 58 Q46 64 50 68 Q54 64 57 58 Q54 55 51 58 Z" fill="currentColor" opacity="0.7"/>
+        <path d="M50 47 L20 48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 50 L8 65" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 47 L80 48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 50 L92 65" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 100 L42 175 L38 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M50 100 L58 175 L62 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
-    <!-- Dancer 3: yellow, jump -->
+    <!-- Dancer 3: yellow, hands up (JUMP style) -->
     <div class="dancer-svg dancer-3">
-      <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 15 a12 12 0 1 1 0 24 a12 12 0 0 1 0 -24 Z
-                 M50 40 L50 88
-                 M50 55 L15 25 M50 58 L5 50 M50 62 L18 80
-                 M50 88 L42 155
-                 M50 88 L58 155
-                 M42 155 L28 210 M42 155 L46 210
-                 M58 155 L54 210 M58 155 L72 210
-                 M50 55 L85 28 M50 58 L95 52 M50 62 L82 82"/>
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <path d="M40 28 Q30 80 38 145" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M50 28 Q48 90 54 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M60 28 Q70 80 62 145" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M50 31 L50 92" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M49 58 Q46 55 43 58 Q46 64 50 68 Q54 64 57 58 Q54 55 51 58 Z" fill="currentColor" opacity="0.7"/>
+        <!-- Both arms high up -->
+        <path d="M50 42 L22 15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 42 L78 15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 46 L8 38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 46 L92 38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 92 L42 170 L36 232" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M50 92 L58 170 L64 232" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
-    <!-- Dancer 4: green, pose -->
+    <!-- Dancer 4: green, graceful (SWAY style) -->
     <div class="dancer-svg dancer-4">
-      <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
-        <path d="M50 15 a12 12 0 1 1 0 24 a12 12 0 0 1 0 -24 Z
-                 M50 40 L50 90
-                 M50 55 L25 40 M50 60 L15 60 M50 65 L28 85
-                 M50 90 L38 158
-                 M50 90 L62 158
-                 M38 158 L26 210 M38 158 L42 210
-                 M62 158 L58 210 M62 158 L74 210
-                 M50 55 L75 40 M50 60 L85 60 M50 65 L72 85"/>
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <path d="M42 28 Q32 95 40 160" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <path d="M58 28 Q68 95 60 160" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+        <path d="M50 31 L50 95" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M49 58 Q46 55 43 58 Q46 64 50 68 Q54 64 57 58 Q54 55 51 58 Z" fill="currentColor" opacity="0.7"/>
+        <!-- Flowing arms -->
+        <path d="M50 48 L18 75" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 50 L8 95" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M50 52 L22 115" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 48 L82 75" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 50 L92 95" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M50 52 L78 115" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 95 L42 175 L38 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M50 95 L58 175 L62 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <!-- Dancer 5: purple, pose (POSE style) -->
+    <div class="dancer-svg dancer-5">
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <path d="M40 28 Q32 75 40 135" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M60 28 Q68 75 60 135" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M50 31 L50 95" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M49 58 Q46 55 43 58 Q46 64 50 68 Q54 64 57 58 Q54 55 51 58 Z" fill="currentColor" opacity="0.7"/>
+        <!-- Arms posed -->
+        <path d="M50 45 L18 55" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 47 L6 85" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M50 45 L82 25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 48 L94 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 95 L42 170 L36 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M50 95 L58 175 L66 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <!-- Dancer 6: orange, spinning (SPIN style) -->
+    <div class="dancer-svg dancer-6">
+      <svg viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="18" r="13" fill="currentColor" opacity="0.9"/>
+        <path d="M40 28 Q30 60 42 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M60 28 Q70 60 58 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <path d="M50 31 L50 95" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M49 58 Q46 55 43 58 Q46 64 50 68 Q54 64 57 58 Q54 55 51 58 Z" fill="currentColor" opacity="0.7"/>
+        <!-- Arms spread wide for spin -->
+        <path d="M50 45 L4 42" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 45 L96 42" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 48 L2 70" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 48 L98 70" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 95 L42 170 L38 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M50 95 L58 170 L62 235" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
   </div>
