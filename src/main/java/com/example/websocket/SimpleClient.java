@@ -1,9 +1,14 @@
 package com.example.websocket;
 
-import jakarta.websocket.*;
-import jakarta.websocket.client.ClientEndpoint;
-import jakarta.websocket.client.WebSocketClient;
-
+import javax.websocket.CloseReason;
+import javax.websocket.ContainerProvider;
+import javax.websocket.OnClose;
+import javax.websocket.OnError;
+import javax.websocket.OnMessage;
+import javax.websocket.OnOpen;
+import javax.websocket.Session;
+import javax.websocket.client.ClientEndpoint;
+import javax.websocket.client.WebSocketClient;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URI;
@@ -48,10 +53,13 @@ public class SimpleClient {
         Session session = client.connectToServer(new SimpleClient(), uri);
 
         System.out.println("输入消息回车发送，输入 exit 退出：");
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        try {
             String line;
             while ((line = reader.readLine()) != null) {
-                if ("exit".equalsIgnoreCase(line)) break;
+                if ("exit".equalsIgnoreCase(line)) {
+                    break;
+                }
                 session.getBasicRemote().sendText(line);
             }
         } finally {

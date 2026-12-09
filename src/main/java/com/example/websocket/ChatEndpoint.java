@@ -1,9 +1,12 @@
 package com.example.websocket;
 
-import jakarta.websocket.*;
-import jakarta.websocket.server.PathParam;
-import jakarta.websocket.server.ServerEndpoint;
-
+import javax.websocket.OnClose;
+import javax.websocket.OnError;
+import javax.websocket.OnMessage;
+import javax.websocket.OnOpen;
+import javax.websocket.Session;
+import javax.websocket.server.PathParam;
+import javax.websocket.server.ServerEndpoint;
 import java.io.IOException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -24,7 +27,7 @@ import java.util.concurrent.ConcurrentMap;
 public class ChatEndpoint {
 
     /** 所有在线会话：key=username, value=Session。线程安全。 */
-    private static final ConcurrentMap<String, Session> ONLINE_USERS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Session> ONLINE_USERS = new ConcurrentHashMap<String, Session>();
 
     private String username;
 
@@ -70,8 +73,9 @@ public class ChatEndpoint {
     // ---------- 辅助方法 ----------
 
     private static void broadcast(String text) {
-        String payload = text; // 避免在 lambda 里捕获可变变量
-        ONLINE_USERS.values().forEach(send -> sendTo(send, payload));
+        for (Session send : ONLINE_USERS.values()) {
+            sendTo(send, text);
+        }
     }
 
     private static void sendTo(Session session, String text) {
