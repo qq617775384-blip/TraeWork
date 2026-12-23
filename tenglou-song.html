@@ -60,6 +60,13 @@
     padding: 10px 14px; font-size: 13px; color: #8a6d4f;
     line-height: 1.9; margin-bottom: 18px;
   }
+  .player-box {
+    background: #fffdf6; border: 2px solid #a03028; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .player-box .pt { font-size: 16px; color: #a03028; letter-spacing: 2px; margin-bottom: 10px; }
+  .player-box audio { width: 100%; height: 44px; }
+  .player-box .ps { font-size: 12px; color: #a08b6d; margin-top: 8px; line-height: 1.7; }
   .playing-tag { text-align:center; color:#c89b3c; font-size:14px; height:20px; margin-bottom:6px; letter-spacing:3px;}
 </style>
 </head>
@@ -70,7 +77,17 @@
     <div class="sub">邓州市裴营乡滕楼村村歌 · 简化演唱版（AI 试唱稿）</div>
   </header>
 
-  <button id="heroPlay" class="hero">🎵 点我开唱</button>
+  <div class="player-box">
+    <div class="pt">🎧 村歌音频（点下面播放条上的 ▶ 即可收听）</div>
+    <audio controls preload="auto">
+      <source src="tenglou-yao.mp3" type="audio/mpeg">
+      <source src="tenglou-yao.wav" type="audio/wav">
+      您的浏览器不支持音频播放，请更换浏览器打开。
+    </audio>
+    <div class="ps">全长 1 分 32 秒：开场锣 → 锣鼓四拍 → 主歌 → 过门 → 副歌 → 收尾锣。这是最稳妥的收听方式，微信里也能放。</div>
+  </div>
+
+  <button id="heroPlay" class="hero">🎵 点我开唱（卡拉OK跟唱版）</button>
 
   <div class="controls">
     <button id="btnPlay">▶ 播放演唱</button>
@@ -88,11 +105,10 @@
 
   <div class="hint">
     <b>听不到声音？</b>按顺序检查：<br>
-    ① 先点上面「点我开唱」或「播放演唱」（浏览器规定必须点一下才允许出声）<br>
-    ② 先点「🔔 试音」——能听到三声琴音加一声鼓，说明播放正常<br>
-    ③ iPhone 请拨开左侧<b>静音开关</b>，并调大音量键<br>
-    ④ 微信里打开可能被拦截，点右上角「···」→「在浏览器打开」<br>
-    ⑤ 仍不行，换手机自带的 Safari / Chrome 浏览器打开
+    ① 优先点<b>最上方音频条</b>上的 ▶，这是普通音频文件，兼容性最好<br>
+    ② iPhone 请拨开左侧<b>静音开关</b>，并按音量键调大<b>媒体音量</b><br>
+    ③ 微信里打开如被拦截，点右上角「···」→「在浏览器打开」<br>
+    ④「卡拉OK跟唱版」「试音」用的是网页实时发声技术，个别浏览器不支持；音频条不受此限制
   </div>
 
   <div class="intro">
