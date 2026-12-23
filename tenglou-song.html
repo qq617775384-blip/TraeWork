@@ -49,6 +49,17 @@
   .lyric .ch.active { color: #a03028; text-shadow: 0 0 8px rgba(200,155,60,.6); font-weight: bold; }
   .jianpu { margin-top: 6px; font-size: 13px; color: #a08b6d; font-family: "Courier New", monospace; letter-spacing: 3px; }
   .note { text-align:center; margin-top: 34px; font-size: 13px; color: #a08b6d; line-height: 1.8; }
+  .hero {
+    display: block; width: 100%; padding: 18px; font-size: 24px;
+    letter-spacing: 6px; margin-bottom: 14px;
+    background: linear-gradient(135deg, #b03a2e, #c89b3c);
+    border: none; box-shadow: 0 4px 14px rgba(176,58,46,.35);
+  }
+  .hint {
+    background: #fdf1e3; border: 1px dashed #c89b3c; border-radius: 8px;
+    padding: 10px 14px; font-size: 13px; color: #8a6d4f;
+    line-height: 1.9; margin-bottom: 18px;
+  }
   .playing-tag { text-align:center; color:#c89b3c; font-size:14px; height:20px; margin-bottom:6px; letter-spacing:3px;}
 </style>
 </head>
@@ -59,9 +70,12 @@
     <div class="sub">邓州市裴营乡滕楼村村歌 · 简化演唱版（AI 试唱稿）</div>
   </header>
 
+  <button id="heroPlay" class="hero">🎵 点我开唱</button>
+
   <div class="controls">
     <button id="btnPlay">▶ 播放演唱</button>
     <button id="btnStop" class="ghost">■ 停止</button>
+    <button id="btnTest" class="ghost">🔔 试音</button>
     <select id="tempo">
       <option value="80">慢速</option>
       <option value="96" selected>中速</option>
@@ -71,6 +85,15 @@
   </div>
 
   <div class="playing-tag" id="playingTag"></div>
+
+  <div class="hint">
+    <b>听不到声音？</b>按顺序检查：<br>
+    ① 先点上面「点我开唱」或「播放演唱」（浏览器规定必须点一下才允许出声）<br>
+    ② 先点「🔔 试音」——能听到三声琴音加一声鼓，说明播放正常<br>
+    ③ iPhone 请拨开左侧<b>静音开关</b>，并调大音量键<br>
+    ④ 微信里打开可能被拦截，点右上角「···」→「在浏览器打开」<br>
+    ⑤ 仍不行，换手机自带的 Safari / Chrome 浏览器打开
+  </div>
 
   <div class="intro">
     <b>【引子 · 童声念白】</b><br>
@@ -140,7 +163,7 @@ SONG.forEach(sec => {
     jp.textContent = "简谱  " + line.n.map(x => x[1] > 1 ? x[0] + " " + "- ".repeat(x[1]-1).trim() : x[0]).join("  ");
     div.appendChild(lyr); div.appendChild(jp);
     songEl.appendChild(div);
-    lineViews.push({ lineEl: div, chars, line });
+    lineViews.push({ lineEl: div, chars, line, secName: sec.sec });
   });
 });
 
@@ -148,7 +171,9 @@ SONG.forEach(sec => {
 let actx = null, nodes = [], timers = [], playing = false;
 
 function ensureCtx() {
-  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error("no-webaudio");
+  if (!actx) actx = new AC();
   if (actx.state === "suspended") actx.resume();
 }
 
@@ -199,7 +224,9 @@ function clearAll() {
 
 function play() {
   if (playing) return;
-  ensureCtx(); clearAll();
+  try { ensureCtx(); }
+  catch (e) { alert("当前浏览器不支持音频播放，请用手机自带的 Safari / Chrome 浏览器打开本页。"); return; }
+  clearAll();
   playing = true;
   const bpm = parseInt(document.getElementById("tempo").value, 10);
   const beat = 60 / bpm;
@@ -212,8 +239,17 @@ function play() {
   document.getElementById("playingTag").textContent = "锣鼓起——";
   t += 4 * beat;
 
+  let lastSec = "";
   lineViews.forEach((lv, li) => {
     const lineStart = t;
+    if (lv.secName !== lastSec) {
+      const nm = lv.secName;
+      const sd = (lineStart - actx.currentTime) * 1000;
+      timers.push(setTimeout(() => {
+        document.getElementById("playingTag").textContent = "正在演唱 · " + nm;
+      }, Math.max(sd, 0)));
+      lastSec = lv.secName;
+    }
     let ct = t;
     lv.line.n.forEach((note, idx) => {
       const f = FREQ[note[0]];
@@ -264,7 +300,18 @@ function stop() {
 }
 
 document.getElementById("btnPlay").addEventListener("click", play);
+document.getElementById("heroPlay").addEventListener("click", play);
 document.getElementById("btnStop").addEventListener("click", stop);
+document.getElementById("btnTest").addEventListener("click", () => {
+  try { ensureCtx(); }
+  catch (e) { alert("当前浏览器不支持音频播放，请用手机自带的 Safari / Chrome 浏览器打开本页。"); return; }
+  const t = actx.currentTime + 0.05;
+  [293.66, 369.99, 440].forEach((f, i) => melody(f, t + i * 0.25, 0.3));
+  kick(t + 0.85);
+  const tag = document.getElementById("playingTag");
+  tag.textContent = "试音中：应听到三声琴音 + 一声鼓";
+  timers.push(setTimeout(() => { tag.textContent = ""; }, 3000));
+});
 document.getElementById("btnSpeak").addEventListener("click", () => {
   if (!window.speechSynthesis) { alert("当前浏览器不支持朗读"); return; }
   speechSynthesis.cancel();
